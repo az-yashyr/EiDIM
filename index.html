@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>טופס קבלה עדים לתחונת פרד ופרדה
-
-</title>
+<title>טופס בדיקה</title>
 <style>
 :root{--bg:#f7f5f0;--card:#fff;--tx:#1d1d1b;--mu:#6b675f;--ac:#1f4e79;--bd:#ddd8cc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a18;--card:#262623;--tx:#eee9de;--mu:#a8a398;--ac:#7fb0dc;--bd:#3d3b36;color-scheme:dark}}
@@ -18,14 +16,12 @@ h1{font-size:1.5rem}
 .q label{margin-inline-end:18px;cursor:pointer}
 .bar{position:sticky;top:0;background:var(--bg);padding:8px 0;color:var(--mu);font-size:.9rem}
 button{background:var(--ac);color:var(--bg);border:0;border-radius:10px;padding:12px 24px;font-size:1rem;cursor:pointer}
-#res{margin-top:16px;font-size:1.1rem;font-weight:700;line-height:1.8}
+.ex{font-weight:400;font-size:1rem;padding-inline-start:20px}.ex li{margin:6px 0}#res{margin-top:16px;font-size:1.1rem;font-weight:700;line-height:1.8}
 </style>
 </head>
 <body>
 <main>
-<h1>נראה לכם שאתם יכולים להיות עדים בחתונת המליון ?
-
-</h1>
+<h1>טופס בדיקה</h1>
 <div class="bar" id="bar">נענו 0 מתוך 0</div>
 <form id="f" onsubmit="return false"></form>
 <button id="go">שלח טופס</button>
@@ -68,7 +64,7 @@ var Q=[
 ["האם פעם שמרת כסף מתחת לבלטות במקום לחשוב על העתיד של ילדיך?","שמרת כסף מתחת לבלטות"],
 ["האם פעם ניהלת מוסד?","ניהלת מוסד"],
 ["האם פעם עישנת?","עישנת"],
-["האם פעם, כנהג, השפרצת מים על עוברים ושבים?","השפרצת מים על עוברים ושבים"],
+["האם פעם, כנהג, הספרצת מים על עוברים ושבים?","הספרצת מים על עוברים ושבים"],
 ["האם פעם, כעובר, חצית כביש באור אדום ועיכבת נהגים?","חצית כביש באור אדום ועיכבת נהגים"],
 ["האם פעם אכלת על כשרות לא מהודרת?","אכלת על כשרות לא מהודרת"],
 ["האם פעם השמצת כשרות שטובה לא פחות מהמהודרת?","השמצת כשרות שטובה לא פחות מהמהודרת"],
@@ -80,8 +76,10 @@ var Q=[
 ["האם פעם תלית מודעות פיראטיות?","תלית מודעות פיראטיות"],
 ["האם פעם תלשת מודעות פרטיות?","תלשת מודעות פרטיות"],
 ["האם פעם עברת על איסור מדאורייתא?","עברת על איסור מדאורייתא"],
-["האם פעם עברת על איסור מדרבנן?","עברת על איסור מדרבנן"]
+["האם פעם עברת על איסור מדרבנן?","עברת על איסור מדרבנן"],
+["האם פעם התראיינת לעיתון פסול?","התראיינת לעיתון פסול"]
 ];
+var E=[null, "אמבולנס ובו כלה בדרך לחופתה נתקע בדרך. גזל זמן ורצח המונים. פסול כפול.", "באופן מפתיע יש מן הפוסקים האוסרים לגזול. גם זו שיטה.", "עובר על דת יהודית! לפחות תוריד את הכיפה.", "נגד מודעות מפורשות שאסרו, מושב לצים!", "נגד מודעות מפורשות שהתירו. בעל מחלוקת! חילול ה'! אין רפואה למכתו.", "נ-ע-ב-ך א-פ-י-ק-ו-ר-ס", "א-פ-י-ק-ו-ר-ס", "גזלן! מבזה גדולי ישראל! בעל מחלוקת!", "היכן ציוונו? בלא תסור! כל גדולי ישראל האמיתיים חייבו לבחור! כל חטא הנעשה על ידי כל חילוני במדינה נזקף לחובתך. רשע! גייס!", "היכן ציוונו? בלא תסור! כל גדולי ישראל האמיתיים אסרו לבחור! כל חטא הנעשה על ידי כל חילוני במדינה נזקף לחובתך. רשע! גייס!", "גאווה! גאווה!! גאווה!!!", "מויייסר!! מורידין ואין מעלין.", "התחברות לרשעים. מצא מין את מינו וניעור.", "רודף. ומה עם הכרת הטוב?", "לגנוב זה רע, לגנוב מהמדינה זה עוד יותר רע.", "ג' עברות חמורות והמסתעף. פסול לעדות זה בייסיק.", "רוצח במזיד מדאורייתא, קוברו בין רשעים גמורים.", "לא תאכלו על הדם, אז מה אם ככה נוהגים אצלכם, ואם היו נוהגים לאכול חזיר?", "מן המתים חפשי, גוף חסר נשמה לא כשר לעדות.", "סתם גוי. אין עדות בנכרים.", "תאכל שרימפס וזהו. למה לשלם יקר על עוף? מומר לדבר אחד שכמוך.", "גם אני \"מצטער\" שקשה לך. תעשה מה שאתה רוצה, לעדות אתה פסול.", "הסוכה פסולה, ושוב ישנת מחוץ לסוכה.", "ריבית!!!!!!!!!! ועי' במראי מקומות בעומק.", "עבירה לשמה", "עבירה שלא לשמה.", "גזל גמור! מי בונה קיר באמצע בית כנסת?", "מי השוטה שתוחב ראש בתוך קיר?", "והוא יגיד שיש עירוב... עדיף כבר לא להשתמש בגנרטור.", "והוא יגיד שאין עירוב... העיקר שהוא משתמש בגנרטור.", "מבלה עולם. משחק בקוביה פסול לעדות.", "שוטה מדאורייתא ומדברי סופרים.", "בטוח גנב. שיהיה לו לבריאות.", "גם מתאבד וגם גברא קטילא.", "אתה לא בן אדם אז איך תעיד", "בכל הארץ גזל זמן, בבני ברק סתם התאבדות.", "אתה באמת שואל למה? אוכל נבילות לתיאבון שכמוך?", "אתה באמת שואל למה? מוציא שם רע להכעיס שכמוך?", "לאו דאורייתא ד\"אל תשלח ידך אל הנער\".", "הוא מת בגללך! אבל אל דאגה. תחכה שהוא ימות באמת ותעלה לבקש מחילה על הקבר, זה פוטוגני.", "רוב מחנכים חשודים ברצח נפש הילדים. יתכן ויש בודדים שזה אפילו נכון.", "הגזלן האולטימטיבי. כל המשגיחים אומרים.", "האוכל בשוק דומה לכלב, ולא ככלבו של רבי פנחס בן יאיר.", "שוטה פסול לעדות.", null, "כגון עליה להר הבית.", "כגון לבישת תכלת.", "בגדת בגדולי ישראל ובשופרם. רוצה להתראיין? לך לטלוויזיה."];
 var f=document.getElementById("f"),bar=document.getElementById("bar"),res=document.getElementById("res");
 Q.forEach(function(q,i){
  var d=document.createElement("div");d.className="q";
@@ -95,7 +93,7 @@ function upd(){bar.textContent="נענו "+f.querySelectorAll("input:checked").l
 f.addEventListener("change",upd);upd();
 function cdf(z){var t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}
 function pct(n){var m=Q.length*0.35,sd=Math.sqrt(Q.length*0.35*0.65);var p=Math.round(100*(1-cdf((n-0.5-m)/sd)));return Math.max(1,Math.min(99,p))}
-var ENDPOINT="https://script.google.com/macros/s/AKfycbxmaiJyGZU9IE2zzfqlKu0Pn1F5_WCNM2_VpK55egiLituZ4Dso2npGgs6z0iY0ZmIYng/exec";/* הדבק כאן את כתובת ה-Web App של Google Apps Script */
+var ENDPOINT="";/* הדבק כאן את כתובת ה-Web App של Google Apps Script */
 var MIN_PRIOR=10;
 function getPct(n){
  var est=pct(n);
@@ -112,17 +110,20 @@ btn.onclick=function(){
  var n=f.querySelectorAll("input:checked").length;
  if(n<Q.length){res.textContent="נותרו "+(Q.length-n)+" שאלות ללא מענה.";return}
  var facts=[];
- Q.forEach(function(q,i){if(f.querySelector("input[name='q"+i+"']:checked").value==="y")facts.push(q[1])});
+ var idx=[];Q.forEach(function(q,i){if(f.querySelector("input[name='q"+i+"']:checked").value==="y"){facts.push(q[1]);idx.push(i)}});
  btn.disabled=true;res.textContent="מחשב...";
  getPct(facts.length).then(function(P){
   res.innerHTML="";
-  if(!facts.length){res.textContent="מזל טוב! אתה כשר לכולי עלמא. נתראה בחתונת המיליון, יש לנו רק עוד שאלה אחת: האם שיקרת אי פעם ?";return}
+  if(!facts.length){res.textContent="מזל טוב! אתה כשר לכולי עלמא. נתראה בחתונת המיליון.";return}
   var p=document.createElement("p");
   p.appendChild(document.createTextNode("לצערנו לא תוכל להיות עד בחתונת המיליון, "+facts.join(", ")+", פרד ופרדה יאלצו להמשיך לחפש עדים כשרים לכולי עלמא "));
   var em=document.createElement("em");em.textContent="(נסה את מזלך בפול\"ת 😕)";
   p.appendChild(em);
   p.appendChild(document.createTextNode(", אבל אתה בדרך, אתה מהודר יותר מ-"+P+"% מהאוכלוסייה."));
   res.appendChild(p);
+  var ul=document.createElement("ul");ul.className="ex";
+  idx.forEach(function(i){if(!E[i])return;var li=document.createElement("li");var b=document.createElement("b");b.textContent=Q[i][1]+": ";li.appendChild(b);li.appendChild(document.createTextNode(E[i]));ul.appendChild(li)});
+  if(ul.children.length)res.appendChild(ul);
  });
 };
 </script>
